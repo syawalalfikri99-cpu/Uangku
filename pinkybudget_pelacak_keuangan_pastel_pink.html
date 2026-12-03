@@ -1906,7 +1906,8 @@
             DATE_CFG: 'pinkybudget_date_cfg_v1',
             BUDGET: 'pinkybudget_budget_v1',
             PET: 'pinkybudget_pet_v1',
-            RADIAL_POS: 'pinkybudget_radial_pos_v1'
+            RADIAL_POS: 'pinkybudget_radial_pos_v1',
+            REMINDER: 'pinkybudget_evening_reminder_v1'
         };
 
         const CATEGORIES = {
@@ -3226,7 +3227,9 @@
 
             window.addEventListener('appinstalled', () => {
                 deferredInstallPrompt = null;
-                showToast('PinkyBudget berhasil terpasang di HP-mu! 🎉📱');
+                localStorage.setItem('pinkybudget_installed_flag', '1');
+                showToast('PinkyBudget berhasil terpasang! Pengingat rekap jam 21:00 otomatis aktif 🎉📱');
+                enableEveningReminder(true);
             });
 
             // 3. Daftarkan Service Worker ringan untuk dukungan offline jika berjalan di HTTPS/localhost
@@ -3266,6 +3269,69 @@
         }
 
         // ==========================================
+        // PENGINGAT REKAP HARIAN OTOMATIS DI ATAS JAM 21:00 (9 MALAM)
+        // ==========================================
+        function isAppInstalledMode() {
+            return window.matchMedia('(display-mode: standalone)').matches ||
+                   window.navigator.standalone === true ||
+                   localStorage.getItem('pinkybudget_installed_flag') === '1';
+        }
+
+        async function enableEveningReminder(silent = true) {
+            localStorage.setItem(STORAGE_KEYS.REMINDER, 'on');
+            if ('Notification' in window && Notification.permission === 'default') {
+                try {
+                    await Notification.requestPermission();
+                } catch (e) {}
+            }
+            checkEveningRecapReminder();
+        }
+
+        function checkEveningRecapReminder() {
+            const enabled = localStorage.getItem(STORAGE_KEYS.REMINDER) !== 'off';
+            if (!enabled) return;
+
+            const now = new Date();
+            const hour = now.getHours();
+            // Cek jika sudah jam 21:00 (9 malam) atau lebih
+            if (hour < 21) return;
+
+            const today = getTodayISO();
+            const remindedKey = 'pinkybudget_reminded_date';
+            if (localStorage.getItem(remindedKey) === today) return;
+
+            const hasTodayTx = transactions.some(t => t.date === today);
+            if (hasTodayTx) return;
+
+            // Tandai sudah diingatkan hari ini agar tidak spam berulang
+            localStorage.setItem(remindedKey, today);
+
+            const petInfo = PET_SPECIES.find(p => p.id === petState.species) || PET_SPECIES[0];
+            const title = `🐾 ${petInfo.name} Mengingatkan Rekap!`;
+            const body = `Sudah lewat jam 21:00 nih, ${userProfile.name || 'Sahabat'}! Yuk catat pengeluaran & pemasukanmu hari ini sebelum tidur.`;
+
+            // Tampilkan toast di dalam aplikasi
+            showToast(body, 'warning');
+
+            // Kirim notifikasi sistem HP/browser jika izin diberikan (terutama saat mode aplikasi terinstal)
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+                        navigator.serviceWorker.ready.then(reg => {
+                            reg.showNotification(title, {
+                                body,
+                                tag: 'pinkybudget-evening-recap',
+                                renotify: true
+                            });
+                        }).catch(() => new Notification(title, { body }));
+                    } else {
+                        new Notification(title, { body });
+                    }
+                } catch (e) {}
+            }
+        }
+
+        // ==========================================
         // INISIALISASI APLIKASI SAAT HALAMAN DIMUAT
         // ==========================================
         document.addEventListener('DOMContentLoaded', () => {
@@ -3282,6 +3348,20 @@
             initIOSGlassTactileEffect();
             initDraggableRadialSidebar();
             checkInitialOnboarding();
+
+            // Aktifkan otomatis pengingat rekap jam 21:00 tanpa tombol manual
+            localStorage.setItem(STORAGE_KEYS.REMINDER, 'on');
+            if (isAppInstalledMode()) {
+                enableEveningReminder(true);
+                // Browser/HP butuh interaksi sentuhan pertama untuk memunculkan izin notifikasi sistem
+                const autoGrantOnce = () => {
+                    enableEveningReminder(true);
+                    window.removeEventListener('pointerdown', autoGrantOnce);
+                };
+                window.addEventListener('pointerdown', autoGrantOnce, { once: true });
+            }
+            checkEveningRecapReminder();
+            setInterval(checkEveningRecapReminder, 60 * 1000);
 
             if (window.lucide) lucide.createIcons();
         });
