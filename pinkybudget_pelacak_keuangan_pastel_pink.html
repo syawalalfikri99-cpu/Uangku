@@ -91,6 +91,427 @@
             --rose-muted: #047857;
         }
 
+        [data-theme="ocean"] {
+            --bg-grad-1: #041322;
+            --bg-grad-2: #08233c;
+            --bg-grad-3: #0c3559;
+            --bg-grad-4: #061c33;
+            --bg-grad-5: #030e1a;
+            --orb-1: rgba(6, 182, 212, 0.35);
+            --orb-2: rgba(59, 130, 246, 0.35);
+            --orb-3: rgba(14, 165, 233, 0.28);
+            --accent-primary: #06b6d4;
+            --accent-deep: #38bdf8;
+            --accent-soft: rgba(6, 182, 212, 0.22);
+            --accent-border: rgba(34, 211, 238, 0.45);
+            --accent-shadow: rgba(6, 182, 212, 0.32);
+            --rose-text: #ffffff;
+            --rose-muted: #ffffff;
+        }
+
+        [data-theme="midnight"] {
+            --bg-grad-1: #07090f;
+            --bg-grad-2: #0f172a;
+            --bg-grad-3: #1e1b4b;
+            --bg-grad-4: #0b1120;
+            --bg-grad-5: #030712;
+            --orb-1: rgba(99, 102, 241, 0.34);
+            --orb-2: rgba(56, 189, 248, 0.28);
+            --orb-3: rgba(168, 85, 247, 0.28);
+            --accent-primary: #6366f1;
+            --accent-deep: #818cf8;
+            --accent-soft: rgba(99, 102, 241, 0.24);
+            --accent-border: rgba(129, 140, 248, 0.45);
+            --accent-shadow: rgba(99, 102, 241, 0.34);
+            --rose-text: #ffffff;
+            --rose-muted: #ffffff;
+        }
+
+        /* =========================================================
+           ORNAMEN & PANEL DARK-GLASS FUTURISTIK (TEMA COWOK)
+           ========================================================= */
+        .futuristic-ornaments {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            overflow: hidden;
+        }
+
+        [data-theme="ocean"] .futuristic-ornaments,
+        [data-theme="midnight"] .futuristic-ornaments {
+            opacity: 1;
+        }
+
+        /* Grid perspektif cyber halus */
+        .cyber-grid-layer {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+            background-size: 42px 42px;
+            mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
+            -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
+        }
+
+        @keyframes hudSpinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes hudSpinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        .hud-ring-cw {
+            transform-origin: center;
+            animation: hudSpinSlow 36s linear infinite;
+        }
+
+        .hud-ring-ccw {
+            transform-origin: center;
+            animation: hudSpinReverse 26s linear infinite;
+        }
+
+        /* Penyesuaian kartu kaca & input menjadi Dark Cyber Glass pada tema cowok */
+        [data-theme="ocean"] .glass-panel,
+        [data-theme="midnight"] .glass-panel {
+            background: rgba(13, 22, 42, 0.72);
+            border: 1.5px solid var(--accent-border);
+            box-shadow: 0 12px 36px -6px rgba(0, 0, 0, 0.55),
+                        0 0 22px -6px var(--accent-shadow),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.14);
+        }
+
+        [data-theme="ocean"] .glass-card-hover:hover,
+        [data-theme="midnight"] .glass-card-hover:hover {
+            background: rgba(17, 29, 54, 0.84);
+        }
+
+        [data-theme="ocean"] .pastel-btn,
+        [data-theme="midnight"] .pastel-btn {
+            background: rgba(18, 30, 56, 0.85);
+            border: 1.2px solid var(--accent-border);
+            color: #ffffff;
+        }
+
+        [data-theme="ocean"] .pastel-btn:hover,
+        [data-theme="midnight"] .pastel-btn:hover {
+            background: rgba(28, 45, 82, 0.95);
+        }
+
+        [data-theme="ocean"] .glass-input,
+        [data-theme="midnight"] .glass-input {
+            background: rgba(10, 18, 36, 0.82);
+            border-color: var(--accent-border);
+            color: #ffffff;
+        }
+
+        [data-theme="ocean"] .glass-input:focus,
+        [data-theme="midnight"] .glass-input:focus {
+            background: rgba(15, 26, 50, 0.96);
+        }
+
+        [data-theme="ocean"] .bg-white\/60,
+        [data-theme="midnight"] .bg-white\/60,
+        [data-theme="ocean"] .bg-white\/75,
+        [data-theme="midnight"] .bg-white\/75,
+        [data-theme="ocean"] .bg-white\/55,
+        [data-theme="midnight"] .bg-white\/55,
+        [data-theme="ocean"] .bg-white\/45,
+        [data-theme="midnight"] .bg-white\/45,
+        [data-theme="ocean"] .bg-white\/92,
+        [data-theme="midnight"] .bg-white\/92,
+        [data-theme="ocean"] .bg-white\/95,
+        [data-theme="midnight"] .bg-white\/95 {
+            background-color: rgba(15, 25, 48, 0.78) !important;
+            border-color: var(--accent-border) !important;
+        }
+
+        [data-theme="ocean"] #budgetPetCard,
+        [data-theme="midnight"] #budgetPetCard {
+            background: linear-gradient(135deg, rgba(14, 28, 54, 0.88), rgba(22, 42, 78, 0.78)) !important;
+            border-color: var(--accent-border) !important;
+        }
+
+        /* Semua tulisan putih bersih pada tema cowok */
+        [data-theme="ocean"],
+        [data-theme="midnight"],
+        [data-theme="ocean"] *:not(svg):not(path):not(circle):not(ellipse):not(rect):not(polygon):not(line),
+        [data-theme="midnight"] *:not(svg):not(path):not(circle):not(ellipse):not(rect):not(polygon):not(line) {
+            color: #ffffff !important;
+        }
+
+        [data-theme="ocean"] .glass-input::placeholder,
+        [data-theme="midnight"] .glass-input::placeholder {
+            color: rgba(255, 255, 255, 0.65) !important;
+        }
+
+        [data-theme="ocean"] .bg-emerald-100,
+        [data-theme="midnight"] .bg-emerald-100,
+        [data-theme="ocean"] .bg-emerald-50,
+        [data-theme="midnight"] .bg-emerald-50 {
+            background-color: rgba(16, 185, 129, 0.25) !important;
+        }
+
+        [data-theme="ocean"] .bg-rose-100,
+        [data-theme="midnight"] .bg-rose-100 {
+            background-color: rgba(244, 63, 94, 0.28) !important;
+        }
+
+        [data-theme="ocean"] .bg-amber-100,
+        [data-theme="midnight"] .bg-amber-100 {
+            background-color: rgba(245, 158, 11, 0.28) !important;
+        }
+
+        [data-theme="ocean"] #budgetFeedbackBanner,
+        [data-theme="midnight"] #budgetFeedbackBanner {
+            background-color: rgba(15, 25, 48, 0.85) !important;
+            border-color: var(--accent-border) !important;
+        }
+
+        [data-theme="ocean"] #toastContainer > div,
+        [data-theme="midnight"] #toastContainer > div {
+            background-color: rgba(13, 22, 42, 0.96) !important;
+            border-color: var(--accent-border) !important;
+        }
+
+        [data-theme="ocean"] .radial-label,
+        [data-theme="midnight"] .radial-label {
+            background: rgba(13, 22, 42, 0.94);
+            border-color: var(--accent-border);
+        }
+
+        [data-theme="ocean"] .radial-liquid-glass,
+        [data-theme="midnight"] .radial-liquid-glass {
+            background: linear-gradient(145deg, rgba(16, 28, 54, 0.88), rgba(10, 18, 36, 0.72));
+            border-color: var(--accent-border);
+        }
+
+        [data-theme="ocean"] select option,
+        [data-theme="midnight"] select option {
+            background-color: #0f172a;
+            color: #ffffff;
+        }
+
+        [data-theme="midnight"] {
+            --bg-grad-1: #07090f;
+            --bg-grad-2: #0f172a;
+            --bg-grad-3: #1e1b4b;
+            --bg-grad-4: #0b1120;
+            --bg-grad-5: #030712;
+            --orb-1: rgba(99, 102, 241, 0.34);
+            --orb-2: rgba(56, 189, 248, 0.28);
+            --orb-3: rgba(168, 85, 247, 0.28);
+            --accent-primary: #6366f1;
+            --accent-deep: #4f46e5;
+            --accent-soft: rgba(99, 102, 241, 0.2);
+            --accent-border: rgba(129, 140, 248, 0.45);
+            --accent-shadow: rgba(99, 102, 241, 0.34);
+            --rose-text: #f1f5f9;
+            --rose-muted: #94a3b8;
+        }
+
+        /* =========================================================
+           ORNAMEN & PANEL DARK-GLASS FUTURISTIK (TEMA COWOK)
+           ========================================================= */
+        .futuristic-ornaments {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            overflow: hidden;
+        }
+
+        [data-theme="ocean"] .futuristic-ornaments,
+        [data-theme="midnight"] .futuristic-ornaments {
+            opacity: 1;
+        }
+
+        /* Grid perspektif cyber halus */
+        .cyber-grid-layer {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+            background-size: 42px 42px;
+            mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
+            -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
+        }
+
+        @keyframes hudSpinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes hudSpinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        .hud-ring-cw {
+            transform-origin: center;
+            animation: hudSpinSlow 36s linear infinite;
+        }
+
+        .hud-ring-ccw {
+            transform-origin: center;
+            animation: hudSpinReverse 26s linear infinite;
+        }
+
+        /* Penyesuaian kartu kaca & input menjadi Dark Cyber Glass pada tema cowok */
+        [data-theme="ocean"] .glass-panel,
+        [data-theme="midnight"] .glass-panel {
+            background: rgba(13, 22, 42, 0.72);
+            border: 1.5px solid var(--accent-border);
+            box-shadow: 0 12px 36px -6px rgba(0, 0, 0, 0.55),
+                        0 0 22px -6px var(--accent-shadow),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.14);
+        }
+
+        [data-theme="ocean"] .glass-card-hover:hover,
+        [data-theme="midnight"] .glass-card-hover:hover {
+            background: rgba(17, 29, 54, 0.84);
+        }
+
+        [data-theme="ocean"] .pastel-btn,
+        [data-theme="midnight"] .pastel-btn {
+            background: rgba(18, 30, 56, 0.85);
+            border: 1.2px solid var(--accent-border);
+            color: #e2e8f0;
+        }
+
+        [data-theme="ocean"] .pastel-btn:hover,
+        [data-theme="midnight"] .pastel-btn:hover {
+            background: rgba(28, 45, 82, 0.95);
+        }
+
+        [data-theme="ocean"] .glass-input,
+        [data-theme="midnight"] .glass-input {
+            background: rgba(10, 18, 36, 0.82);
+            border-color: var(--accent-border);
+            color: #f8fafc;
+        }
+
+        [data-theme="ocean"] .glass-input:focus,
+        [data-theme="midnight"] .glass-input:focus {
+            background: rgba(15, 26, 50, 0.96);
+        }
+
+        [data-theme="ocean"] .bg-white\/60,
+        [data-theme="midnight"] .bg-white\/60,
+        [data-theme="ocean"] .bg-white\/75,
+        [data-theme="midnight"] .bg-white\/75,
+        [data-theme="ocean"] .bg-white\/55,
+        [data-theme="midnight"] .bg-white\/55,
+        [data-theme="ocean"] .bg-white\/45,
+        [data-theme="midnight"] .bg-white\/45,
+        [data-theme="ocean"] .bg-white\/92,
+        [data-theme="midnight"] .bg-white\/92,
+        [data-theme="ocean"] .bg-white\/95,
+        [data-theme="midnight"] .bg-white\/95 {
+            background-color: rgba(15, 25, 48, 0.78) !important;
+            border-color: var(--accent-border) !important;
+        }
+
+        [data-theme="ocean"] #budgetPetCard,
+        [data-theme="midnight"] #budgetPetCard {
+            background: linear-gradient(135deg, rgba(14, 28, 54, 0.88), rgba(22, 42, 78, 0.78)) !important;
+            border-color: var(--accent-border) !important;
+        }
+
+        /* Perbaikan kontras tulisan & badge pada tema gelap cowok agar terbaca jelas */
+        [data-theme="ocean"] .text-emerald-800\/80,
+        [data-theme="midnight"] .text-emerald-800\/80,
+        [data-theme="ocean"] .text-emerald-700,
+        [data-theme="midnight"] .text-emerald-700,
+        [data-theme="ocean"] .text-emerald-600,
+        [data-theme="midnight"] .text-emerald-600 {
+            color: #34d399 !important;
+        }
+
+        [data-theme="ocean"] .text-rose-800\/80,
+        [data-theme="midnight"] .text-rose-800\/80,
+        [data-theme="ocean"] .text-rose-700,
+        [data-theme="midnight"] .text-rose-700,
+        [data-theme="ocean"] .text-rose-600,
+        [data-theme="midnight"] .text-rose-600 {
+            color: #fb7185 !important;
+        }
+
+        [data-theme="ocean"] .bg-emerald-100,
+        [data-theme="midnight"] .bg-emerald-100,
+        [data-theme="ocean"] .bg-emerald-50,
+        [data-theme="midnight"] .bg-emerald-50 {
+            background-color: rgba(16, 185, 129, 0.18) !important;
+        }
+
+        [data-theme="ocean"] .bg-rose-100,
+        [data-theme="midnight"] .bg-rose-100 {
+            background-color: rgba(244, 63, 94, 0.2) !important;
+        }
+
+        [data-theme="ocean"] .bg-amber-100,
+        [data-theme="midnight"] .bg-amber-100 {
+            background-color: rgba(245, 158, 11, 0.2) !important;
+            color: #fbbf24 !important;
+        }
+
+        /* Perbaikan kontras banner peringatan budget & notifikasi toast pada tema gelap */
+        [data-theme="ocean"] #budgetFeedbackBanner.text-emerald-900,
+        [data-theme="midnight"] #budgetFeedbackBanner.text-emerald-900 {
+            background-color: rgba(6, 78, 59, 0.55) !important;
+            border-color: rgba(52, 211, 153, 0.45) !important;
+            color: #ecfdf5 !important;
+        }
+
+        [data-theme="ocean"] #budgetFeedbackBanner.text-amber-900,
+        [data-theme="midnight"] #budgetFeedbackBanner.text-amber-900 {
+            background-color: rgba(120, 53, 15, 0.55) !important;
+            border-color: rgba(251, 191, 36, 0.45) !important;
+            color: #fffbeb !important;
+        }
+
+        [data-theme="ocean"] #budgetFeedbackBanner.text-rose-900,
+        [data-theme="midnight"] #budgetFeedbackBanner.text-rose-900 {
+            background-color: rgba(136, 19, 55, 0.55) !important;
+            border-color: rgba(251, 113, 133, 0.45) !important;
+            color: #fff1f2 !important;
+        }
+
+        [data-theme="ocean"] #toastContainer > div,
+        [data-theme="midnight"] #toastContainer > div {
+            background-color: rgba(13, 22, 42, 0.95) !important;
+            color: #f8fafc !important;
+            border-color: var(--accent-border) !important;
+        }
+
+        [data-theme="ocean"] .radial-label,
+        [data-theme="midnight"] .radial-label {
+            background: rgba(13, 22, 42, 0.94);
+            color: #f1f5f9;
+            border-color: var(--accent-border);
+        }
+
+        [data-theme="ocean"] .radial-liquid-glass,
+        [data-theme="midnight"] .radial-liquid-glass {
+            background: linear-gradient(145deg, rgba(16, 28, 54, 0.88), rgba(10, 18, 36, 0.72));
+            border-color: var(--accent-border);
+        }
+
+        [data-theme="ocean"] select option,
+        [data-theme="midnight"] select option {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             color: var(--rose-text);
@@ -545,26 +966,44 @@
     <div class="floating-orb w-96 h-96 bottom-[10%] right-[-80px]" style="background-color: var(--orb-2); animation-delay: -5s;"></div>
     <div class="floating-orb w-72 h-72 top-[40%] left-[35%]" style="background-color: var(--orb-3); animation-delay: -9s;"></div>
 
-    <!-- Container Utama -->
+    <!-- Ornamen Futuristik HUD & Cyber Grid (Aktif pada Tema Cowok) -->
+    <div class="futuristic-ornaments" aria-hidden="true">
+        <div class="cyber-grid-layer"></div>
+        <!-- Cincin HUD Kanan Atas -->
+        <svg class="absolute -top-24 -right-24 w-96 h-96 text-cyan-400/20" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="1" stroke-dasharray="10 6"/>
+            <circle class="hud-ring-cw" cx="100" cy="100" r="72" stroke="currentColor" stroke-width="2" stroke-dasharray="32 14 6 14"/>
+            <circle class="hud-ring-ccw" cx="100" cy="100" r="54" stroke="currentColor" stroke-width="1.2" stroke-dasharray="18 10"/>
+            <polygon points="100,18 104,26 96,26" fill="currentColor"/>
+        </svg>
+        <!-- Garis Sirkuit & HUD Kiri Bawah -->
+        <svg class="absolute -bottom-20 -left-20 w-80 h-80 text-indigo-400/20" viewBox="0 0 200 200" fill="none">
+            <circle class="hud-ring-ccw" cx="100" cy="100" r="82" stroke="currentColor" stroke-width="1.5" stroke-dasharray="24 12 4 12"/>
+            <path d="M10 150 H65 L85 130 H145" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="148" cy="130" r="3" fill="currentColor"/>
+            <path d="M25 170 H90 L110 150 H170" stroke="currentColor" stroke-width="1"/>
+            <circle cx="173" cy="150" r="2.5" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <!-- CONTAINER UTAMA -->
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
 
-        <!-- HEADER & SAPAAN PERSONAL -->
-        <header class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-                <button type="button" onclick="openProfileModal()" title="Klik untuk ubah profil & avatar"
-                    class="pastel-btn w-13 h-13 sm:w-14 sm:h-14 rounded-2xl theme-accent-bg flex items-center justify-center text-2xl shrink-0 cursor-pointer">
-                    <span id="displayUserAvatar">🌸</span>
+        <!-- HEADER GLASSMORPHISM -->
+        <header class="glass-panel rounded-3xl p-5 sm:p-6 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <button type="button" onclick="openProfileModal()" title="Klik untuk edit profil & avatar"
+                    class="w-12 h-12 rounded-2xl theme-accent-bg flex items-center justify-center text-white shadow-lg shrink-0 relative group cursor-pointer transition-transform hover:scale-105">
+                    <span id="displayUserAvatar" class="text-2xl leading-none">🌸</span>
                 </button>
                 <div>
                     <div class="flex items-center gap-2 flex-wrap">
-                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
                             Halo, <span id="displayUserName" class="theme-accent-text">Sahabat PinkyBudget</span>!
                         </h1>
-                        <button type="button" onclick="openProfileModal()" title="Ubah Profil & Nama"
-                            class="pastel-btn p-1.5 rounded-xl theme-soft-badge transition-all cursor-pointer flex items-center gap-1 text-xs font-semibold px-2.5">
-                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                            <span>Profil</span>
-                        </button>
+                        <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full theme-soft-badge">
+                            PinkyBudget
+                        </span>
                     </div>
                     <p id="greetingSubtitle" class="text-xs sm:text-sm opacity-75 mt-1">
                         Kelola keuangan harian & bulananmu dengan lembut dan terencana.
@@ -912,19 +1351,19 @@
                         </div>
 
                         <!-- Jumlah Rupiah & Tanggal -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                            <div class="sm:col-span-7">
                                 <label for="txAmount" class="block text-xs font-bold mb-1.5">Jumlah (Rp)</label>
                                 <div class="relative">
                                     <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold theme-accent-text">Rp</span>
                                     <input type="number" id="txAmount" required min="1" step="any" placeholder="50000"
-                                        class="glass-input w-full rounded-2xl pl-9 pr-3 py-2.5 text-sm font-semibold placeholder:opacity-50">
+                                        class="glass-input w-full rounded-2xl pl-9 pr-3 py-2 text-sm font-semibold placeholder:opacity-50">
                                 </div>
                             </div>
-                            <div>
+                            <div class="sm:col-span-5">
                                 <label for="txDate" class="block text-xs font-bold mb-1.5">Tanggal</label>
                                 <input type="date" id="txDate" required
-                                    class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-medium">
+                                    class="glass-input w-full rounded-xl px-2.5 py-2 text-xs font-semibold">
                             </div>
                         </div>
 
@@ -1005,21 +1444,21 @@
                     </div>
 
                     <!-- Kontrol Filter Detail (Tanggal/Bulan, Kategori, Pencarian) -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5 p-3.5 rounded-2xl bg-white/45 border border-white/80">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-5 p-3.5 rounded-2xl bg-white/45 border border-white/80">
                         <!-- Pemilih Tanggal atau Bulan -->
-                        <div id="datePickerContainer">
+                        <div id="datePickerContainer" class="sm:col-span-4">
                             <label class="block text-[11px] font-bold opacity-75 mb-1" id="periodPickerLabel">Pilih Bulan</label>
                             <input type="month" id="filterMonthInput" onchange="renderAll()"
-                                class="glass-input w-full rounded-xl px-3 py-1.5 text-xs font-semibold">
+                                class="glass-input w-full max-w-[165px] sm:max-w-full rounded-xl px-2.5 py-1.5 text-xs font-semibold">
                             <input type="date" id="filterDateInput" onchange="renderAll()"
-                                class="glass-input w-full rounded-xl px-3 py-1.5 text-xs font-semibold hidden">
+                                class="glass-input w-full max-w-[165px] sm:max-w-full rounded-xl px-2.5 py-1.5 text-xs font-semibold hidden">
                         </div>
 
                         <!-- Filter Kategori -->
-                        <div>
+                        <div class="sm:col-span-4">
                             <label class="block text-[11px] font-bold opacity-75 mb-1">Kategori</label>
                             <select id="filterCategorySelect" onchange="renderAll()"
-                                class="glass-input w-full rounded-xl px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                                class="glass-input w-full rounded-xl px-2.5 py-1.5 text-xs font-semibold cursor-pointer">
                                 <option value="all">Semua Kategori</option>
                                 <option value="Makanan">🍔 Makanan & Minuman</option>
                                 <option value="Transportasi">🚗 Transportasi</option>
@@ -1034,7 +1473,7 @@
                         </div>
 
                         <!-- Pencarian -->
-                        <div>
+                        <div class="sm:col-span-4">
                             <label class="block text-[11px] font-bold opacity-75 mb-1">Cari Catatan</label>
                             <div class="relative">
                                 <i data-lucide="search" class="w-3.5 h-3.5 theme-accent-text absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -1184,12 +1623,23 @@
                         <div class="text-[11px] text-emerald-800/75">Segar & menenangkan</div>
                     </div>
                 </button>
-            </div>
 
-            <div class="flex justify-end">
-                <button type="button" onclick="closeThemeModal()"
-                    class="pastel-btn px-5 py-2.5 rounded-2xl theme-accent-bg text-xs font-bold cursor-pointer">
-                    Selesai
+                <button type="button" onclick="applyTheme('ocean')" data-theme-card="ocean"
+                    class="pastel-btn p-3.5 rounded-2xl text-left flex items-center gap-3 cursor-pointer border-2">
+                    <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 shrink-0 shadow-inner flex items-center justify-center text-white text-base">💠</span>
+                    <div>
+                        <div class="text-xs font-extrabold">Cyber Cyan HUD</div>
+                        <div class="text-[11px] opacity-75">Dark cyber neon biru & grid</div>
+                    </div>
+                </button>
+
+                <button type="button" onclick="applyTheme('midnight')" data-theme-card="midnight"
+                    class="pastel-btn p-3.5 rounded-2xl text-left flex items-center gap-3 cursor-pointer border-2">
+                    <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-slate-950 shrink-0 shadow-inner flex items-center justify-center text-white text-base">⚡</span>
+                    <div>
+                        <div class="text-xs font-extrabold">Mecha Titanium</div>
+                        <div class="text-[11px] opacity-75">Dark sci-fi & sirkuit HUD</div>
+                    </div>
                 </button>
             </div>
         </div>
@@ -1312,7 +1762,7 @@
                 <div>
                     <label for="onboardingBirthDateInput" class="block text-xs font-bold mb-1.5">Tanggal Lahir <span class="text-rose-500">*</span></label>
                     <input type="date" id="onboardingBirthDateInput" required
-                        class="glass-input w-full rounded-2xl px-4 py-3 text-sm font-semibold">
+                        class="glass-input w-full max-w-[210px] rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold">
                 </div>
 
                 <div>
